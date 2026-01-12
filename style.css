@@ -1,0 +1,171 @@
+:root {
+    --primary: #2ecc71;
+    --dark: #1a1a1a;
+    --grey: #7f8c8d;
+    --light: #f9f9f9;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    background: #e0e0e0;
+    display: flex;
+    justify-content: center;
+}
+
+#app {
+    width: 100%;
+    max-width: 450px;
+    min-height: 100vh;
+    background: var(--white);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.screen {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+h1, h2 { color: var(--dark); margin-bottom: 10px; }
+p { color: var(--grey); line-height: 1.5; }
+
+.btn {
+    background: var(--primary);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: auto;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-secondary { background: #eee; color: var(--dark); margin-top: 10px; }
+
+.input-group { margin-bottom: 20px; }
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-top: 5px;
+}
+
+.card {
+    border: 1.5px solid #eee;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card:hover { border-color: var(--primary); background: #f0fff4; }
+
+.splash {
+    background: var(--dark);
+    color: white;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.splash h1 { color: var(--primary); font-size: 3rem; margin: 0; }
+
+.car-img { font-size: 50px; text-align: center; margin-bottom: 10px; }
+
+.badge {
+    background: #e1f5fe;
+    color: #01579b;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+/* Navigation Header Styles */
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-header button {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.nav-header .logout-btn {
+    color: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.nav-header button:hover {
+    background: #eee;
+}
+
+/* Ensure the screen doesn't get hidden behind the header */
+.screen {
+    padding-top: 15px;
+}
+
+.search-container {
+    margin-bottom: 20px;
+    position: sticky;
+    top: 60px; /* Sits below the Nav Header */
+    background: var(--white);
+    padding: 10px 0;
+    z-index: 90;
+}
+
+#carSearch {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#carSearch:focus {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.1);
+}
+
+/* Category count badge in Home Screen */
+.card h3 {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card p {
+    margin: 5px 0 0 0;
+    font-size: 0.85rem;
+}
